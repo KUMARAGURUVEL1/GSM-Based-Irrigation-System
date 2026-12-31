@@ -92,3 +92,7 @@ An automated smart irrigation system built on the **NXP LPC2129 (ARM7TDMI)** mic
 - Home gardens, lawns, and potted plants
 - Nurseries and greenhouses
 - Water conservation and remote monitoring setups
+
+## Author
+
+**Kumaraguruvel D** · GitHub: (https://github.com/KUMARAGURUVEL1)

@@ -17,7 +17,6 @@ int main()
 {
 	char stat[10];                       //to store	the recieved string from GSM
 	unsigned char i;                    //for indexing stat array
-	unsigned char rxbytes;              //to recieve data byte by byte from RBR
 	IODIR0  |= MOT_ON|LED_G|LED_R|BUZZ; //setting p0.2, P0.132, P0.14, p0.15, P0.17 as GPO
 	IOSET0 |= BUZZ;	                    //initially buzzer OFF
 	UART0_CONFIG();
@@ -53,21 +52,14 @@ int main()
 	{
 		if((U0LSR&1)==1)               //checking if any data recieved at UART Rx
 		{
-			for(i=0;i<10;i++)
-			{
-				rxbytes = UART0_RX();
-				if(rxbytes == '*')     //in *STATUS# skip *
-				{
-					i=0;
-					continue;
-				}
-				if(rxbytes == '#')     //end of string so add '\0' and exit
-				{ 
-					stat[i] = '\0';
-					break;
-				}
-				stat[i] = rxbytes;	
-			}
+			do{
+				i=UART0_RX();
+			}while(i != '*');
+			i=0;                       //when * comes we are refressing i
+			do{
+				stat[i++]=UART0_RX();  //copies charcter by char after * to # in (*STATUS#)
+			}while(stat[i-1] != '#');
+			stat[i-1] = '\0';          //adding null character to the end of string
 			if(strcmp(stat,"STATUS")==0) 
 			GSM_send(motor_flag);      //sending pump and soil status						
 		}
